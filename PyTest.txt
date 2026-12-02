@@ -1,0 +1,713 @@
+Champ! ❤️ Absolutely! Let's learn Pytest from zero to interview-ready level, assuming this is your first time hearing about it.
+
+Since you're preparing for the Python Developer Intern interview at Karnex Software Solutions, I'll explain it from a practical Python developer's perspective, not just give you definitions to memorize.
+
+My goal is that after this lesson, you should be able to:
+- Explain what Pytest is and why companies use it.
+- Write and execute test cases yourself.
+- Test Python functions, classes and Django APIs.
+- Understand fixtures, assertions, parametrization and markers.
+- Answer common Pytest interview questions confidently.
+1. First understand: What is testing?
+Imagine you write a Python function to add two numbers.
+def add(a, b):    return a + b
+
+
+
+You call it manually:
+print(add(10, 20))
+
+
+
+Output:
+30
+
+
+Looks correct!
+
+But what happens if:
+- You pass negative numbers?
+- You pass zero?
+- You accidentally change the function?
+- Your function works for integers but fails for other inputs?
+You need a way to verify that your code works correctly in different situations.
+
+That's where software testing comes in.
+
+Software testing means checking whether your application behaves as expected.
+Simple real-world example
+Your code
+add(10, 20)
+Expected result
+30
+
+Actual result = Expected result → Test passes!
+
+2. What exactly is Pytest?
+Pytest is a Python testing framework used to write, execute and manage automated tests.
+
+In simple words:
+
+You write your Python application, then write separate test functions to check whether your application works correctly. Pytest automatically runs those functions and tells you which tests passed or failed.
+
+For example:
+def add(a, b):    return a + bdef test_add():    assert add(10, 20) == 30
+
+
+
+Here:
+- add() is your actual application function.
+- test_add() is your test function.
+- assert checks whether the actual output matches the expected output.
+- Pytest discovers and executes test_add() automatically.
+Remember this interview definition:
+
+"Pytest is a popular Python testing framework used to write and execute automated test cases. It supports simple assertions, fixtures, parametrization, markers and plugins, making testing easier and more maintainable."
+3. Why do we use Pytest?
+Suppose you build an e-commerce application using Django.
+
+It contains:
+- User registration
+- Login
+- Product management
+- Shopping cart
+- Payment gateway
+- Order management
+Imagine manually testing every feature whenever you change your code. That takes a lot of time.
+
+Instead, you write automated test cases.
+Feature	What Pytest checks
+Registration	User gets created
+Login	Correct credentials work
+Products	Product data is returned
+Cart	Products are added correctly
+Payment	Correct payment status is handled
+Orders	Order is created successfully
+
+The biggest advantage: whenever you modify your code, you can run the tests again to identify unexpected problems.
+4. Install Pytest and understand its structure
+First, make sure Python and pip are installed.
+
+Open your terminal:
+python --version
+
+
+Install Pytest:
+pip install pytest
+
+
+Verify installation:
+pytest --version
+
+
+You should see the installed Pytest version.
+
+Now create a project:
+pytest_learning/
+│
+├── calculator.py
+│
+└── test_calculator.py
+
+
+calculator.py – Your actual application code:
+def add(a, b):    return a + bdef subtract(a, b):    return a - bdef multiply(a, b):    return a * bdef divide(a, b):    if b == 0:        raise ValueError("Cannot divide by zero")    return a / b
+
+
+
+test_calculator.py – Your testing code:
+from calculator import add, subtract, multiply, dividedef test_add():    assert add(10, 20) == 30def test_subtract():    assert subtract(20, 10) == 10def test_multiply():    assert multiply(5, 4) == 20def test_divide():    assert divide(20, 5) == 4def test_divide_by_zero():    import pytest    with pytest.raises(ValueError):        divide(10, 0)
+
+
+
+Run all test cases:
+pytest
+
+
+You should see an output similar to:
+collected 5 items
+
+test_calculator.py .....                       [100%]
+
+5 passed
+
+
+5 passed
+Congratulations! You have just written and executed your first Pytest test suite.
+5. How does Pytest identify test files and functions?
+This is one of the most important concepts.
+
+Pytest follows naming conventions to discover your test cases automatically.
+
+File naming rules:
+- Files starting with test_, such as test_calculator.py.
+- Files ending with _test.py, such as calculator_test.py.
+Function naming rule:
+
+- Test functions should start with test_.
+
+Example:
+def test_login():    assert 10 == 10def test_register():    assert "python" == "python
+
+
+
+The second example above has a missing closing quote, so correct it as:
+def test_register():    assert "python" == "python"
+
+
+
+Pytest discovers both functions when you execute:
+pytest
+
+
+You can also run a particular file:
+pytest test_calculator.py
+
+
+Or a particular test function:
+pytest test_calculator.py::test_add
+
+
+6. Understanding assert – the heart of Pytest
+Champ, if you understand assert, you have understood one of the most important parts of Pytest.
+
+assert checks whether a condition is true.
+
+Syntax:
+assert actual_result == expected_result
+
+
+
+Example:
+def test_addition():    result = 10 + 20    assert result == 30
+
+
+
+Output:
+1 passed
+
+
+Now deliberately make a mistake:
+def test_addition():    result = 10 + 20    assert result == 50
+
+
+
+Output:
+1 failed
+
+
+Why? Because the actual result is 30, but you expected 50.
+
+Other assertion examples:
+def test_examples():    assert 10 == 10    assert 10 != 20    assert 20 > 10    assert "py" in "python"    assert 10 is not None    assert True
+
+
+
+Assertion	Purpose
+assert a == b	Checks equality
+assert a != b	Checks inequality
+assert a > b	Checks greater than
+assert a < b	Checks less than
+assert x in y	Checks membership
+assert x is None	Checks for None
+assert x is not None	Checks that value is not None
+
+Interview question: What happens when an assertion fails?
+
+Answer: Pytest marks the test as failed and displays information about the expected and actual values, helping the developer identify the problem.
+7. Pytest fixtures – very important!
+Important interview topic
+First, understand a real-world situation.
+
+Imagine you have five test cases for a login feature.
+
+Every test case requires a username and password.
+
+Without fixtures, you might repeat the same setup code in every test.
+def test_login():    username = "sudha"    password = "python123"    assert username == "sudha"def test_login_password():    username = "sudha"    password = "python123"    assert password == "python123"
+
+
+
+This creates code duplication.
+
+Pytest provides fixtures to solve this problem.
+
+A fixture is a function that provides reusable test data or prepares the environment before a test runs.
+
+Example:
+import pytest@pytest.fixturedef user_data():    return {        "username": "sudha",        "password": "python123"    }def test_username(user_data):    assert user_data["username"] == "sudha"def test_password(user_data):    assert user_data["password"] == "python123"
+
+
+
+What happens here?
+1. @pytest.fixture tells Pytest that user_data is a fixture.
+2. Both test functions request user_data as an argument.
+3. Pytest automatically executes the fixture.
+4. The returned dictionary is passed to the test function.
+Notice that you do not manually call user_data().
+Fixture scopes
+Fixtures can have different scopes. Scope determines how often a fixture is created.
+Scope	Meaning
+function	Runs once for each test function (default)
+class	Runs once for each test class
+module	Runs once per Python test module
+package	Runs once per package
+session	Runs once per test session
+
+Example:
+import pytest@pytest.fixture(scope="session")def database_connection():    print("Database setup")    return "Connected"def test_database_one(database_connection):    assert database_connection == "Connected"def test_database_two(database_connection):    assert database_connection == "Connected"
+
+
+
+With session scope, the fixture is created once and reused during that test session.
+
+Interview question: What is the default fixture scope?
+
+Answer: function.
+Fixture setup and teardown using yield
+Sometimes you need to prepare something before a test and clean it up afterwards.
+
+Example:
+import pytest@pytest.fixturedef database():    print("Database connected")    yield "Database ready"    print("Database disconnected")def test_database(database):    assert database == "Database ready"
+
+
+
+Execution order:
+1. Database connected
+2. Test function executes
+3. Database disconnected
+
+
+Here, yield separates setup from teardown.
+8. Parametrize – run multiple test cases using one function
+Suppose you want to test addition with five different input combinations.
+
+Without parametrization, you might write five separate functions.
+
+Instead, Pytest provides @pytest.mark.parametrize.
+
+Example:
+import pytestdef add(a, b):    return a + b@pytest.mark.parametrize(    "a, b, expected",    [        (10, 20, 30),        (5, 5, 10),        (2, 3, 5),        (-5, 5, 0),        (0, 10, 10)    ])def test_add(a, b, expected):    assert add(a, b) == expected
+
+
+
+Run:
+pytest -v
+
+
+Expected result:
+5 passed
+
+
+Why is parametrization useful?
+
+It allows you to execute the same test function with multiple input combinations without duplicating code.
+
+Interviewers love this concept because it shows you understand efficient test writing.
+9. Pytest markers
+Markers help you categorize test cases and selectively execute them.
+
+For example, imagine you have:
+- Unit tests
+- Integration tests
+- Slow tests
+- Smoke tests
+You can mark them.
+import pytest@pytest.mark.smokedef test_login():    assert True@pytest.mark.regressiondef test_payment():    assert True@pytest.mark.slowdef test_large_data():    assert True
+
+
+
+Register custom markers in pytest.ini:
+[pytest]
+markers =
+    smoke: basic smoke tests
+    regression: regression test cases
+    slow: tests that take longer
+
+
+Run only smoke tests:
+pytest -m smoke
+
+
+Run only regression tests:
+pytest -m regression
+
+
+Skip a test:
+import pytest@pytest.mark.skip(reason="Feature not ready")def test_payment():    assert True
+
+
+
+Skip conditionally:
+import sysimport pytest@pytest.mark.skipif(    sys.platform == "win32",    reason="Not supported on Windows")def test_linux_feature():    assert True
+
+
+
+10. Exception testing using pytest.raises
+What if your Python function is supposed to raise an error?
+
+For example:
+def divide(a, b):    if b == 0:        raise ValueError("Cannot divide by zero")    return a / b
+
+
+
+You need to verify that the correct exception occurs.
+
+Use pytest.raises():
+import pytestdef test_divide_by_zero():    with pytest.raises(ValueError):        divide(10, 0)
+
+
+
+This test passes when divide(10, 0) raises ValueError.
+
+You can even check the error message:
+def test_error_message():    with pytest.raises(        ValueError,        match="Cannot divide by zero"    ):        divide(10, 0)
+
+
+
+Remember:
+- assert checks expected results.
+- pytest.raises() checks expected exceptions.
+11. conftest.py – reusable fixtures across files
+Suppose your project contains multiple test files:
+project/
+│
+├── conftest.py
+├── test_users.py
+├── test_products.py
+└── test_orders.py
+
+
+You want to share the same fixture across all three test files.
+
+Create conftest.py:
+import pytest@pytest.fixturedef common_user():    return {        "username": "sudha",        "email": "sudha@example.com"    }
+
+
+
+Now use it directly:
+
+test_users.py
+def test_user_email(common_user):    assert common_user["email"] == "sudha@example.com"
+
+
+
+test_products.py
+def test_user_name(common_user):    assert common_user["username"] == "sudha"
+
+
+
+You don't need to import the fixture from conftest.py. Pytest discovers fixtures in that file automatically for the relevant test directory and its subdirectories.
+
+Interview answer: conftest.py is a special Pytest configuration file used to define fixtures and hooks that can be shared across test modules.
+12. Unit testing vs Integration testing
+This is another important interview question.
+Unit testing	Integration testing
+Tests a small individual unit	Tests interactions between components
+Usually tests one function or method	May test multiple modules or services
+Dependencies are often isolated	Real components may interact
+Usually faster	Usually takes longer
+
+Example:
+
+Unit test: Check whether a function correctly calculates an order total.
+
+Integration test: Check whether placing an order correctly interacts with the database and inventory service.
+
+Pytest can be used for both.
+13. Mocking in Pytest
+Imagine your Python application sends an email.
+
+You don't want to send a real email every time you run your test suite.
+
+You can use mocking to replace the real email function with a controlled fake.
+
+Python provides unittest.mock, which works with Pytest.
+from unittest.mock import Mockdef send_email(email):    return "Email sent"def test_send_email():    mock_email = Mock(return_value="Email sent")    result = mock_email("sudha@example.com")    assert result == "Email sent"    mock_email.assert_called_once_with(        "sudha@example.com"    )
+
+
+
+What is mocking?
+
+Mocking means replacing a real dependency with a simulated object so that you can test your code without depending on the actual external service.
+
+Common uses:
+- Payment gateway calls
+- Email services
+- External APIs
+- Third-party services
+You can also use monkeypatch, a built-in Pytest fixture, to temporarily replace attributes and functions during tests.
+14. Important Pytest commands
+Learn these commands for your practical interview.
+Command	Purpose
+pytest	Run all discovered tests
+pytest -v	Detailed test names and results
+pytest -q	Short output
+pytest -s	Display print statements
+pytest test_file.py	Run one test file
+pytest test_file.py::test_name	Run one test function
+pytest -k login	Run tests whose names match login
+pytest -m smoke	Run tests with smoke marker
+pytest -x	Stop after first failure
+pytest --maxfail=2	Stop after two failures
+pytest -v --tb=short	Short traceback information
+pytest --collect-only	Show discovered tests without executing them
+pytest -rA	Show extra summary for all test outcomes
+
+You don't need to memorize every command today. Start with pytest, pytest -v, pytest -s, and pytest -k.
+15. How to use Pytest with Django?
+Champ, this is especially important because you're targeting Python and Django developer positions.
+
+Imagine you have a Django application with a Student model.
+
+models.py
+from django.db import modelsclass Student(models.Model):    name = models.CharField(max_length=100)    email = models.EmailField(unique=True)    age = models.IntegerField()
+
+
+
+You want to test whether a student can be created successfully.
+Step 1: Install required packages
+pip install pytest pytest-django
+
+
+- pytest – Testing framework.
+- pytest-django – Plugin that integrates Pytest with Django.
+Step 2: Create pytest.ini
+In your Django project's root directory:
+[pytest]
+DJANGO_SETTINGS_MODULE = myproject.settings
+python_files = test_*.py
+
+
+Replace myproject.settings with your actual Django settings module.
+Step 3: Write a test case
+Create tests/test_student.py:
+import pytestfrom students.models import Student@pytest.mark.django_dbdef test_create_student():    student = Student.objects.create(        name="Sudha",        email="sudha@example.com",        age=22    )    assert student.name == "Sudha"    assert student.age == 22    assert Student.objects.count() == 1
+
+
+
+Step 4: Execute the test
+pytest
+
+
+What happens?
+1. Pytest discovers the test.
+2. pytest-django configures Django.
+3. The django_db marker allows database access.
+4. A test database is used.
+5. The student record is created.
+6. The assertions check the result.
+The test database is managed by the Django testing integration, so your ordinary development database is not used for this test.
+Testing a Django REST API
+Suppose you have a student API endpoint:
+GET /api/students/
+
+
+You can test it using Django REST Framework's APIClient.
+import pytestfrom rest_framework.test import APIClient@pytest.mark.django_dbdef test_student_api():    client = APIClient()    response = client.get("/api/students/")    assert response.status_code == 200
+
+
+
+This checks whether the API returns HTTP 200.
+
+Common HTTP status codes to remember:
+Status code	Meaning
+200	OK
+201	Created
+400	Bad Request
+401	Unauthorized
+403	Forbidden
+404	Not Found
+500	Internal Server Error
+
+Interview tip: If the interviewer asks whether you've used Pytest with Django, you can explain this example honestly after practising it. Don't claim professional experience if you've only studied it.
+
+16. Pytest interview questions and answers
+Here are 25 questions I'd prepare for a fresher Python Developer Intern interview.
+Basic questions
+1. What is Pytest?
+
+Pytest is a Python testing framework used to write and execute automated test cases.
+
+2. Why do we use Pytest?
+
+To automate testing, detect bugs, reduce manual testing and verify that code behaves as expected.
+
+3. How do you install Pytest?
+pip install pytest
+
+
+4. How do you execute test cases?
+pytest
+
+
+5. What is a test case?
+
+A test case is a set of conditions and inputs used to verify whether a particular functionality produces the expected result.
+
+6. What is an assertion?
+
+An assertion checks whether an actual result matches an expected condition.
+
+7. What is the difference between assert and pytest.raises()?
+
+assert checks expected conditions or values, while pytest.raises() verifies that a specific exception is raised.
+
+8. How does Pytest identify test files?
+
+It normally discovers files named test_*.py or *_test.py and functions named test_*.
+Intermediate questions
+9. What is a fixture?
+
+A fixture provides reusable test data or setup resources to test functions.
+
+10. What is the default fixture scope?
+
+Function scope.
+
+11. What is parametrization?
+
+It allows one test function to run with multiple input and expected-output combinations.
+
+12. What is a Pytest marker?
+
+A marker adds metadata to a test, allowing tests to be categorized, skipped or selected.
+
+13. What is conftest.py?
+
+A special file used to share fixtures and configure test behavior across test modules.
+
+14. How do you skip a test?
+
+Using:
+@pytest.mark.skip(reason="Not ready")
+
+
+
+15. How do you run a particular test?
+pytest test_file.py::test_function
+
+
+16. What is the difference between pytest -v and pytest -q?
+
+-v provides more detailed output; -q provides shorter output.
+
+17. What is setup and teardown?
+
+Setup prepares resources before a test. Teardown cleans up resources after the test.
+
+18. What is mocking?
+
+Mocking replaces real dependencies with simulated objects during testing.
+Advanced and Django-related questions
+19. What is the difference between unit and integration testing?
+
+Unit testing checks individual components; integration testing checks how multiple components work together.
+
+20. What is pytest-django?
+
+It is a Pytest plugin that makes it possible to test Django applications using Pytest.
+
+21. What is @pytest.mark.django_db?
+
+It enables a test to access the Django test database.
+
+22. What is monkeypatch?
+
+It is a built-in Pytest fixture used to temporarily modify or replace objects, attributes and environment variables during testing.
+
+23. What is autouse=True in fixtures?
+
+It automatically applies a fixture to relevant tests without requiring them to request it as an argument.
+
+Example:
+@pytest.fixture(autouse=True)def setup():    print("Setup executed")
+
+
+
+24. Can Pytest test APIs?
+
+Yes. It can test APIs using tools such as Django REST Framework's APIClient or Python HTTP clients.
+
+25. What is the difference between Pytest and unittest?
+
+Both are Python testing frameworks. unittest is included in Python's standard library and uses classes based on TestCase, while Pytest offers a simpler function-based approach, powerful fixtures, parametrization and a plugin ecosystem.
+
+17. Mini practical assignment – test yourself
+Let's see whether you've understood the concepts.
+
+Imagine you're developing a simple banking application.
+
+Your Python function:
+def withdraw(balance, amount):    if amount <= 0:        raise ValueError("Amount must be positive")    if amount > balance:        raise ValueError("Insufficient balance")    return balance - amount
+
+
+
+Your task is to write Pytest cases for:
+1. Withdraw ₹500 from a balance of ₹2,000. Expected balance: ₹1,500.
+2. Withdraw ₹1,000 from a balance of ₹1,000. Expected balance: ₹0.
+3. Withdraw ₹2,000 from a balance of ₹1,000. Expect ValueError.
+4. Withdraw ₹0. Expect ValueError.
+5. Withdraw a negative amount. Expect ValueError.
+Try to write the test cases yourself before looking at the solution.
+Your Pytest practice challenge
+Beginner practical
+Write your test functions below. You can use assert and pytest.raises().
+
+Check my answer
+Show sample solution
+18. Your Pytest revision sheet
+Before the interview, remember these ten concepts:
+1
+Pytest is an automated Python testing framework.
+
+2
+Test files usually start with test_.
+
+3
+Test functions usually start with test_.
+
+4
+assert checks expected results.
+
+5
+Fixtures provide reusable setup and data.
+
+6
+Parametrize runs tests with multiple inputs.
+
+7
+Markers categorize and select tests.
+
+8
+conftest.py shares fixtures.
+
+9
+pytest.raises() checks exceptions.
+
+10
+pytest-django supports Django testing.
+
+
+19. What should you prepare first for Karnex?
+My recommended priority for your internship interview:
+Topic	Priority
+Pytest definition and installation	Must know
+Test files and test functions	Must know
+Assertions	Must know
+Fixtures	Must know
+Parametrization	Must know
+Exception testing	Must know
+Markers and commands	Important
+conftest.py	Important
+Mocking	Basic understanding
+Django API testing	Good advantage
+
+One important thing: Don't spend all your interview preparation time on Pytest. Python fundamentals, OOP, SQL, problem-solving and your Django project are also important.
+
+My final advice, champ ❤️
+You don't need to become a Pytest expert in one day. You need to understand the concepts, write a few working tests and explain why you're using them.
+
+If you can confidently write tests for a calculator, a banking function, a Django model and a REST API, you'll have a much stronger foundation for a Python Developer Intern interview.
+
+My suggested next step: Practise the five banking test cases above, and then we can conduct a 20-question mock Pytest technical interview where I'll ask questions one at a time and evaluate your answers like an interviewer. 🚀

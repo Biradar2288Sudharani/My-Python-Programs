@@ -187,3 +187,119 @@ Project
 ├── database.py
 
 └── requirements.txt
+
+=========================================================================================================
+Kernex Software Solutions 
+==========================================================================================================
+Champ! ❤️ I checked Karnex Software Solutions' current Python Developer Intern job description, its earlier Python recruitment drive, and publicly available interview feedback.
+
+The good news is that we can identify the technical areas they are likely to test. However, I couldn't find verified coding questions reported by a candidate who specifically attended the 4 December Python Intern interview. So I'll separate confirmed requirements from likely practice questions.
+1. What Karnex is likely to test
+The current job listing specifically mentions Python fundamentals, OOP, data types, loops, functions, exception handling, Pytest, Git, and basic Django/Flask knowledge. 
+Indeed+1
+
+
+An earlier Python recruitment drive also mentioned data structures and SQL. 
+Pune, Bangalore & Jaipur
+
+Likely interview focus
+Python basics and coding
+Very high
+
+OOP concepts
+Very high
+
+Lists, dictionaries and strings
+High
+
+SQL queries
+High
+
+Exception handling and debugging
+High
+
+Django/Flask, Git and Pytest
+Basic knowledge
+
+These priorities are my preparation recommendations based on the advertised requirements, not a confirmed interview question paper.
+
+2. Python coding questions to practise
+These are the questions I'd prepare first for a fresher Python Developer Intern interview.
+A. Basic Python programs
+1. Reverse a string without using slicing.
+2. Check whether a string is a palindrome.
+3. Check whether a number is prime.
+4. Find the factorial of a number.
+5. Print the Fibonacci series.
+6. Find the largest and second-largest numbers in a list.
+7. Count vowels and consonants in a string.
+8. Check whether a number is an Armstrong number.
+9. Find the sum of digits of a number.
+10. Remove duplicate elements from a list.
+B. String and list programs
+11. Count the frequency of each character in a string.
+12. Find duplicate characters in a string.
+13. Find common elements between two lists.
+14. Sort a list without using sort().
+15. Find missing numbers in a list.
+16. Check whether two strings are anagrams.
+17. Find the most frequently occurring element in a list.
+18. Separate even and odd numbers.
+19. Merge two dictionaries.
+20. Find the second most frequent character in a string.
+C. OOP-based questions
+21. Create a class Student with name, age and marks.
+22. Demonstrate inheritance using a parent and child class.
+23. Explain method overriding with an example.
+24. Demonstrate encapsulation.
+25. Write a program using a constructor (__init__).
+26. Explain class methods vs static methods.
+27. What is polymorphism? Demonstrate it in Python.
+28. What is the difference between abstraction and encapsulation?
+D. SQL questions
+29. Find the second-highest salary from an Employee table.
+30. Find duplicate records using GROUP BY and HAVING.
+31. Retrieve employees whose salary is greater than the average salary.
+32. Explain INNER JOIN vs LEFT JOIN.
+33. Find the department with the highest number of employees.
+E. Django, Flask and testing
+34. What is Django? Why do we use it?
+35. Explain Django's MVT architecture.
+36. What is the difference between Django and Flask?
+37. What is an API? How do you create a REST API?
+38. What is Pytest? Write a basic test function.
+39. Explain Git commands: add, commit, push, pull and clone.
+40. How do you handle exceptions using try, except and finally?
+3. What might the interview process look like?
+Based on the advertised responsibilities, I would prepare for this possible sequence:
+1. Resume and introduction
+   
+   Tell me about yourself, your Python skills and your projects.
+2. Python technical round
+   
+   Fundamentals, OOP, data structures and basic coding problems.
+3. Practical coding or debugging
+   
+   Solve one or more programs and explain your logic.
+4. Project discussion
+   
+   Explain your Django project, database, APIs and your contribution.
+5. HR discussion
+   
+   Internship duration, stipend, joining availability and salary expectations.
+This is a preparation estimate, not a confirmed Karnex interview sequence.
+4. What does candidate feedback say?
+- Indeed has a candidate response describing Karnex's interview process as moderate and smooth. This is user-submitted feedback, not independently verified. 
+  Indeed.com+1
+- Glassdoor has interview reports for embedded and DevOps positions, including technical and managerial rounds. Those reports are for different roles, so they cannot establish the Python Intern process. 
+  Glassdoor
+5. My preparation recommendation
+If I were preparing you for this interview, I'd focus on these five programs first:
+1. Reverse a string.
+2. Find the second-largest number in a list.
+3. Find duplicate elements in a list.
+4. Count character frequency using a dictionary.
+5. Check whether two strings are anagrams.
+And prepare to explain your Django project confidently, especially models, views, URLs, ORM queries, authentication and REST APIs.
+
+Let's practise like a real Karnex technical interview, champ! I'll give you one coding question at a time, you write your Python solution, and I'll evaluate your answer like an interviewer. 😊
