@@ -190,39 +190,7 @@ Project
 
 =========================================================================================================
 Kernex Software Solutions 
-==========================================================================================================
-Champ! ❤️ I checked Karnex Software Solutions' current Python Developer Intern job description, its earlier Python recruitment drive, and publicly available interview feedback.
-
-The good news is that we can identify the technical areas they are likely to test. However, I couldn't find verified coding questions reported by a candidate who specifically attended the 4 December Python Intern interview. So I'll separate confirmed requirements from likely practice questions.
-1. What Karnex is likely to test
-The current job listing specifically mentions Python fundamentals, OOP, data types, loops, functions, exception handling, Pytest, Git, and basic Django/Flask knowledge. 
-Indeed+1
-
-
-An earlier Python recruitment drive also mentioned data structures and SQL. 
-Pune, Bangalore & Jaipur
-
-Likely interview focus
-Python basics and coding
-Very high
-
-OOP concepts
-Very high
-
-Lists, dictionaries and strings
-High
-
-SQL queries
-High
-
-Exception handling and debugging
-High
-
-Django/Flask, Git and Pytest
-Basic knowledge
-
-These priorities are my preparation recommendations based on the advertised requirements, not a confirmed interview question paper.
-
+=========================================================================================================
 2. Python coding questions to practise
 These are the questions I'd prepare first for a fresher Python Developer Intern interview.
 A. Basic Python programs
@@ -270,36 +238,3 @@ E. Django, Flask and testing
 38. What is Pytest? Write a basic test function.
 39. Explain Git commands: add, commit, push, pull and clone.
 40. How do you handle exceptions using try, except and finally?
-3. What might the interview process look like?
-Based on the advertised responsibilities, I would prepare for this possible sequence:
-1. Resume and introduction
-   
-   Tell me about yourself, your Python skills and your projects.
-2. Python technical round
-   
-   Fundamentals, OOP, data structures and basic coding problems.
-3. Practical coding or debugging
-   
-   Solve one or more programs and explain your logic.
-4. Project discussion
-   
-   Explain your Django project, database, APIs and your contribution.
-5. HR discussion
-   
-   Internship duration, stipend, joining availability and salary expectations.
-This is a preparation estimate, not a confirmed Karnex interview sequence.
-4. What does candidate feedback say?
-- Indeed has a candidate response describing Karnex's interview process as moderate and smooth. This is user-submitted feedback, not independently verified. 
-  Indeed.com+1
-- Glassdoor has interview reports for embedded and DevOps positions, including technical and managerial rounds. Those reports are for different roles, so they cannot establish the Python Intern process. 
-  Glassdoor
-5. My preparation recommendation
-If I were preparing you for this interview, I'd focus on these five programs first:
-1. Reverse a string.
-2. Find the second-largest number in a list.
-3. Find duplicate elements in a list.
-4. Count character frequency using a dictionary.
-5. Check whether two strings are anagrams.
-And prepare to explain your Django project confidently, especially models, views, URLs, ORM queries, authentication and REST APIs.
-
-Let's practise like a real Karnex technical interview, champ! I'll give you one coding question at a time, you write your Python solution, and I'll evaluate your answer like an interviewer. 😊
