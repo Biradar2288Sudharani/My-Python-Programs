@@ -1,9 +1,15 @@
 # ================================ Very Very Important ==============================
-# 1. Find Second Largest Number ⭐⭐⭐⭐⭐
-numbers = [10, 25, 7, 45, 18]
-unique_numbers = list(set(numbers))
-unique_numbers.sort()
-print(unique_numbers[-2])
+# 1. Find Second Largest Number Without Using Sort⭐⭐⭐⭐⭐
+numbers = [10, 25, 5, 40, 15]
+largest = float('-inf')
+second_largest = float('-inf')
+for num in numbers:
+    if num > largest:
+        second_largest = largest
+        largest = num
+    elif num > second_largest and num != largest:
+        second_largest = num
+print(second_largest)
 '''
 “First, I convert the list into a set to remove duplicate values. Then I convert it back into a list and sort it in ascending order. 
 The last element is the largest and the second-last element is the second largest.”

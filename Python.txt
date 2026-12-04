@@ -188,53 +188,761 @@ Project
 
 └── requirements.txt
 
-=========================================================================================================
-Kernex Software Solutions 
-=========================================================================================================
-2. Python coding questions to practise
-These are the questions I'd prepare first for a fresher Python Developer Intern interview.
-A. Basic Python programs
-1. Reverse a string without using slicing.
-2. Check whether a string is a palindrome.
-3. Check whether a number is prime.
-4. Find the factorial of a number.
-5. Print the Fibonacci series.
-6. Find the largest and second-largest numbers in a list.
-7. Count vowels and consonants in a string.
-8. Check whether a number is an Armstrong number.
-9. Find the sum of digits of a number.
-10. Remove duplicate elements from a list.
-B. String and list programs
-11. Count the frequency of each character in a string.
-12. Find duplicate characters in a string.
-13. Find common elements between two lists.
-14. Sort a list without using sort().
-15. Find missing numbers in a list.
-16. Check whether two strings are anagrams.
-17. Find the most frequently occurring element in a list.
-18. Separate even and odd numbers.
-19. Merge two dictionaries.
-20. Find the second most frequent character in a string.
-C. OOP-based questions
-21. Create a class Student with name, age and marks.
-22. Demonstrate inheritance using a parent and child class.
-23. Explain method overriding with an example.
-24. Demonstrate encapsulation.
-25. Write a program using a constructor (__init__).
-26. Explain class methods vs static methods.
-27. What is polymorphism? Demonstrate it in Python.
-28. What is the difference between abstraction and encapsulation?
-D. SQL questions
-29. Find the second-highest salary from an Employee table.
-30. Find duplicate records using GROUP BY and HAVING.
-31. Retrieve employees whose salary is greater than the average salary.
-32. Explain INNER JOIN vs LEFT JOIN.
-33. Find the department with the highest number of employees.
-E. Django, Flask and testing
-34. What is Django? Why do we use it?
-35. Explain Django's MVT architecture.
-36. What is the difference between Django and Flask?
-37. What is an API? How do you create a REST API?
-38. What is Pytest? Write a basic test function.
-39. Explain Git commands: add, commit, push, pull and clone.
-40. How do you handle exceptions using try, except and finally?
+======================================================================================================================================
+Python coding interview questions – 31 to 60
+Section 1: Basic Python coding questions
+31. Find the smallest number in a list
+Concept: Find the minimum element without using min().
+numbers = [10, 25, 5, 40, 15]smallest = numbers[0]for num in numbers:    if num < smallest:        smallest = numprint("Smallest number:", smallest)
+
+
+Line-by-line explanation:
+- numbers: Stores the list of numbers.
+- smallest = numbers[0]: Initially assume the first element is the smallest.
+- for num in numbers: Iterates through every element.
+- if num < smallest: Checks whether the current number is smaller.
+- smallest = num: Updates the smallest value.
+- print(): Displays the final smallest number.
+Output:
+Smallest number: 5
+
+How to explain in an interview:
+
+"I initially assume the first element is the smallest. Then I iterate through the list and compare every element with the current smallest value. If I find a smaller number, I update the variable. Finally, I print the smallest number."
+
+Complexity: Time O(n), Space O(1).
+32. Find the second smallest number in a list
+Concept: Find the second distinct smallest element without sorting.
+numbers = [10, 25, 5, 40, 15]smallest = float('inf')second_smallest = float('inf')for num in numbers:    if num < smallest:        second_smallest = smallest        smallest = num    elif num < second_smallest and num != smallest:        second_smallest = numif second_smallest == float('inf'):    print("Second smallest does not exist")else:    print("Second smallest:", second_smallest)
+
+
+Line-by-line explanation:
+- float('inf'): Represents positive infinity, a value greater than any ordinary finite number.
+- smallest: Stores the smallest number.
+- second_smallest: Stores the second smallest distinct number.
+- if num < smallest: Checks whether the current number is the new smallest.
+- second_smallest = smallest: Moves the previous smallest into second place.
+- smallest = num: Updates the smallest number.
+- elif: Checks whether the number belongs in second place.
+- num != smallest: Prevents duplicate smallest values from becoming second smallest.
+- Final if: Handles lists that do not contain two distinct values.
+Output:
+Second smallest: 10
+
+How to explain in an interview:
+
+"I initialize two variables with infinity. While iterating through the list, whenever I find a new smallest number, I move the previous smallest into the second-smallest variable. Otherwise, I check whether the current number is between the smallest and second-smallest values. This solution finds the second distinct smallest number without sorting."
+
+Complexity: Time O(n), Space O(1).
+33. Find the sum of all elements in a list
+Concept: Add all numbers without using sum().
+numbers = [10, 20, 30, 40, 50]total = 0for num in numbers:    total += numprint("Sum:", total)
+
+
+Line-by-line explanation:
+- numbers: Stores the list.
+- total = 0: Initializes the sum.
+- for num in numbers: Visits each number.
+- total += num: Adds the current number to total.
+- print(): Displays the final sum.
+Output:
+Sum: 150
+
+How to explain in an interview:
+
+"I initialize a total variable to zero and iterate through every element in the list. In each iteration, I add the current number to total. After completing the loop, I get the sum of all elements."
+
+Complexity: Time O(n), Space O(1).
+34. Find the average of list elements
+Concept: Average = Sum of elements / Number of elements.
+numbers = [10, 20, 30, 40, 50]total = 0for num in numbers:    total += numif len(numbers) > 0:    average = total / len(numbers)    print("Average:", average)else:    print("List is empty")
+
+
+Line-by-line explanation:
+- total = 0: Initializes the sum.
+- for num in numbers: Iterates through the list.
+- total += num: Adds each number.
+- if len(numbers) > 0: Checks whether the list contains elements.
+- average = total / len(numbers): Divides the total by the number of elements.
+- else: Prevents division by zero.
+Output:
+Average: 30.0
+
+How to explain in an interview:
+
+"First, I calculate the sum of all elements using a loop. Then I divide the total by the length of the list to calculate the average. I also check whether the list is empty to avoid division by zero."
+
+Complexity: Time O(n), Space O(1).
+35. Swap two numbers without a third variable
+Concept: Exchange two variable values without creating another variable.
+a = 10b = 20a, b = b, aprint("a =", a)print("b =", b)
+
+
+Line-by-line explanation:
+- a = 10: Initializes the first variable.
+- b = 20: Initializes the second variable.
+- a, b = b, a: Python multiple assignment swaps both values.
+- print(): Displays the swapped values.
+Output:
+a = 20
+b = 10
+
+How to explain in an interview:
+
+"Python supports multiple assignment. It evaluates the right-hand side first and then assigns the values to the left-hand side. Therefore, I can exchange two variables without using a third variable."
+
+Complexity: Time O(1), Space O(1).
+36. Check whether a year is a leap year
+Concept: A leap year has 366 days.
+year = 2024if year % 400 == 0:    print("Leap Year")elif year % 100 == 0:    print("Not a Leap Year")elif year % 4 == 0:    print("Leap Year")else:    print("Not a Leap Year")
+
+
+Line-by-line explanation:
+- year = 2024: Stores the year.
+- year % 400 == 0: Checks whether the year is divisible by 400.
+- year % 100 == 0: Checks whether the year is divisible by 100.
+- year % 4 == 0: Checks whether the year is divisible by 4.
+- else: Handles all remaining years.
+Output:
+Leap Year
+
+How to explain in an interview:
+
+"A year is a leap year if it is divisible by 400, or if it is divisible by 4 but not by 100. I use the modulus operator to check these divisibility conditions."
+
+Complexity: Time O(1), Space O(1).
+37. Find GCD of two numbers
+Concept: GCD means Greatest Common Divisor. It is the largest number that divides both numbers exactly.
+
+We'll use the Euclidean algorithm.
+a = 48b = 18while b != 0:    a, b = b, a % bprint("GCD:", a)
+
+
+Line-by-line explanation:
+- a = 48, b = 18: Stores two numbers.
+- while b != 0: Continues until the remainder becomes zero.
+- a, b = b, a % b: Replaces the first number with the second and the second with the remainder.
+- print(a): The final value of a is the GCD.
+Dry run:
+a	b	a % b
+48	18	12
+18	12	6
+12	6	0
+
+
+Output:
+GCD: 6
+
+How to explain in an interview:
+
+"I use the Euclidean algorithm. I repeatedly replace the two numbers with the second number and their remainder. When the second number becomes zero, the first number contains the GCD."
+
+Complexity: Time O(log(min(a,b))) for positive inputs, Space O(1).
+38. Find LCM of two numbers
+Concept: LCM means Least Common Multiple. It is the smallest positive number divisible by both numbers.
+
+Formula:
+\[
+LCM(a,b)=\frac{|a \times b|}{GCD(a,b)}
+\]
+a = 12b = 18x = ay = bwhile y != 0:    x, y = y, x % ygcd = xif a == 0 or b == 0:    lcm = 0else:    lcm = abs(a * b) // gcdprint("LCM:", lcm)
+
+
+Line-by-line explanation:
+- a, b: Store the two input numbers.
+- x, y: Preserve copies for the GCD calculation.
+- while y != 0: Calculates the GCD using the Euclidean algorithm.
+- x, y = y, x % y: Updates the values.
+- gcd = x: Stores the final GCD.
+- if a == 0 or b == 0: Handles zero inputs.
+- abs(a * b) // gcd: Calculates the LCM.
+- print(): Displays the result.
+Output:
+LCM: 36
+
+How to explain in an interview:
+
+"First, I calculate the GCD using the Euclidean algorithm. Then I apply the formula LCM equals the absolute product of both numbers divided by their GCD. I handle zero separately to avoid division by zero."
+
+Complexity: Time O(log(min(a,b))), Space O(1).
+39. Find prime numbers in a given range
+Concept: Find all prime numbers between two given limits.
+start = 1end = 20for num in range(start, end + 1):    if num <= 1:        continue    is_prime = True    for i in range(2, int(num ** 0.5) + 1):        if num % i == 0:            is_prime = False            break    if is_prime:        print(num, end=" ")
+
+
+Line-by-line explanation:
+- start, end: Define the range.
+- for num in range(): Iterates through each number.
+- if num <= 1: Excludes numbers that cannot be prime.
+- continue: Skips the current iteration.
+- is_prime = True: Initially assumes the number is prime.
+- range(2, int(num ** 0.5) + 1): Checks possible divisors up to the square root.
+- num % i == 0: Checks whether a divisor exists.
+- is_prime = False: Marks the number as not prime.
+- break: Stops checking once a divisor is found.
+- if is_prime: Prints only prime numbers.
+Output:
+2 3 5 7 11 13 17 19
+
+How to explain in an interview:
+
+"I iterate through the given range and check each number individually. I consider numbers greater than 1 and test divisibility only up to their square root because if a number has a factor greater than its square root, it must also have a corresponding smaller factor."
+
+Complexity: Approximately O(n√n) for a range containing n numbers, Space O(1).
+40. Find factorial using recursion
+Concept: Recursion means a function calling itself.
+def factorial(n):    if n == 0 or n == 1:        return 1    return n * factorial(n - 1)number = 5result = factorial(number)print("Factorial:", result)
+
+
+Line-by-line explanation:
+- def factorial(n): Defines a function.
+- if n == 0 or n == 1: Checks the base condition.
+- return 1: Stops recursion when the base condition is reached.
+- factorial(n - 1): Calls the same function with a smaller number.
+- n * factorial(n - 1): Multiplies the current number with the result of the recursive call.
+- result: Stores the returned factorial.
+- print(): Displays the result.
+Dry run:
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
+Output:
+Factorial: 120
+
+How to explain in an interview:
+
+"I use recursion by calling the factorial function repeatedly with n minus 1. The base condition is when n becomes 0 or 1, where the function returns 1. This prevents infinite recursion."
+
+Complexity: Time O(n), Space O(n) because of recursive function calls.
+Section 2: String and list coding questions
+41. Reverse a string without slicing
+Concept: Reverse a string without using [::-1].
+text = "python"reverse = ""for char in text:    reverse = char + reverseprint("Reversed string:", reverse)
+
+
+Line-by-line explanation:
+- text: Stores the original string.
+- reverse = "": Creates an empty string.
+- for char in text: Iterates through each character.
+- reverse = char + reverse: Adds the current character at the beginning of the result.
+- print(): Displays the reversed string.
+Dry run:
+Character	Reverse
+p	p
+y	yp
+t	typ
+h	htyp
+o	ohtyp
+n	nohtyp
+
+
+Output:
+nohtyp
+
+How to explain in an interview:
+
+"I initialize an empty string and iterate through the original string. For every character, I add it before the existing result. This gradually builds the reversed string without using slicing."
+
+Complexity: Time O(n²) because strings are immutable and repeated concatenation creates new strings. Space O(n).
+42. Check palindrome without slicing
+Concept: A palindrome reads the same forward and backward.
+text = "madam"left = 0right = len(text) - 1is_palindrome = Truewhile left < right:    if text[left] != text[right]:        is_palindrome = False        break    left += 1    right -= 1if is_palindrome:    print("Palindrome")else:    print("Not Palindrome")
+
+
+Line-by-line explanation:
+- left = 0: Points to the first character.
+- right = len(text) - 1: Points to the last character.
+- is_palindrome = True: Initially assumes the string is a palindrome.
+- while left < right: Compares characters until the pointers meet.
+- text[left] != text[right]: Checks whether both characters are different.
+- is_palindrome = False: Marks the string as not a palindrome.
+- break: Stops the loop.
+- left += 1: Moves the left pointer forward.
+- right -= 1: Moves the right pointer backward.
+Output:
+Palindrome
+
+How to explain in an interview:
+
+"I use two pointers. One starts from the beginning and another starts from the end. I compare both characters and move the pointers toward the middle. If any characters differ, the string is not a palindrome."
+
+Complexity: Time O(n), Space O(1).
+43. Remove duplicates without using set()
+Concept: Remove repeated elements while maintaining the original order.
+numbers = [1, 2, 2, 3, 4, 4, 5]unique = []for num in numbers:    if num not in unique:        unique.append(num)print("Unique elements:", unique)
+
+
+Line-by-line explanation:
+- numbers: Contains duplicate elements.
+- unique = []: Creates an empty result list.
+- for num in numbers: Iterates through each element.
+- if num not in unique: Checks whether the number already exists.
+- unique.append(num): Adds only new elements.
+- print(): Displays the result.
+Output:
+Unique elements: [1, 2, 3, 4, 5]
+
+How to explain in an interview:
+
+"I create an empty list to store unique elements. I iterate through the original list and check whether each element already exists in the result list. If it doesn't exist, I append it. This also maintains the original order."
+
+Complexity: Time O(n²) in the worst case, Space O(n).
+44. Merge two lists
+Concept: Combine two lists into one list.
+list1 = [1, 2, 3]list2 = [4, 5, 6]result = []for num in list1:    result.append(num)for num in list2:    result.append(num)print("Merged list:", result)
+
+
+Line-by-line explanation:
+- list1, list2: Store two different lists.
+- result = []: Creates an empty list.
+- First for loop: Adds elements from the first list.
+- Second for loop: Adds elements from the second list.
+- append(): Inserts each element into the result list.
+Output:
+Merged list: [1, 2, 3, 4, 5, 6]
+
+How to explain in an interview:
+
+"I create an empty list and iterate through both input lists separately. I append every element into the result list. Finally, I get a single list containing all elements from both lists."
+
+Complexity: Time O(n + m), Space O(n + m).
+45. Find pairs whose sum equals a target
+Concept: Find two numbers whose sum matches the target value.
+numbers = [2, 7, 11, 15]target = 9for i in range(len(numbers)):    for j in range(i + 1, len(numbers)):        if numbers[i] + numbers[j] == target:            print(numbers[i], numbers[j])
+
+
+Line-by-line explanation:
+- numbers: Stores the input list.
+- target = 9: Defines the required sum.
+- First loop: Selects the first number.
+- Second loop: Selects another number after the first number.
+- j = i + 1: Prevents comparing an element with itself and avoids repeated pairs.
+- numbers[i] + numbers[j] == target: Checks whether their sum equals the target.
+- print(): Displays the matching pair.
+Output:
+2 7
+
+How to explain in an interview:
+
+"I use two nested loops. The outer loop selects one number, and the inner loop selects the remaining numbers. I check whether their sum equals the target. If it matches, I print the pair."
+
+Complexity: Time O(n²), Space O(1).
+
+Interviewer follow-up: Can you optimize it using a dictionary?
+numbers = [2, 7, 11, 15]target = 9seen = {}for num in numbers:    difference = target - num    if difference in seen:        print(difference, num)        break    seen[num] = True
+
+
+This uses a dictionary to look up the required complement efficiently.
+
+Optimized complexity: Average time O(n), Space O(n).
+46. Move all zeros to the end of a list
+Concept: Move zeros to the end without changing the order of non-zero elements.
+numbers = [0, 1, 0, 3, 12]result = []for num in numbers:    if num != 0:        result.append(num)zero_count = len(numbers) - len(result)for i in range(zero_count):    result.append(0)print(result)
+
+
+Line-by-line explanation:
+- numbers: Contains zeros and non-zero values.
+- result = []: Creates an empty list.
+- if num != 0: Checks whether the number is non-zero.
+- result.append(num): Adds non-zero numbers.
+- zero_count: Calculates how many zeros were present.
+- Second loop: Appends the required number of zeros.
+- print(): Displays the final list.
+Output:
+[1, 3, 12, 0, 0]
+
+How to explain in an interview:
+
+"I first collect all non-zero elements into a new list while preserving their order. Then I calculate the number of zeros in the original list and append those zeros at the end."
+
+Complexity: Time O(n), Space O(n).
+47. Find multiple missing numbers in a list
+Concept: Find all missing numbers from a given range.
+numbers = [1, 3, 5, 7]start = 1end = 7missing = []for num in range(start, end + 1):    if num not in numbers:        missing.append(num)print("Missing numbers:", missing)
+
+
+Line-by-line explanation:
+- numbers: Contains some numbers from the expected range.
+- start, end: Define the complete range.
+- missing = []: Stores missing values.
+- for num in range(): Checks every expected number.
+- if num not in numbers: Checks whether the number is absent.
+- missing.append(num): Stores missing numbers.
+Output:
+Missing numbers: [2, 4, 6]
+
+How to explain in an interview:
+
+"I define the expected range and iterate through every number in that range. I check whether each number exists in the original list. If it doesn't exist, I append it to the missing list."
+
+Complexity: Time O(r × n), Space O(r), where r is the size of the expected range.
+
+Optimization: Convert the original list into a set to make membership checks faster.
+48. Find the most frequent element in a list
+Concept: Find the element that occurs the maximum number of times.
+numbers = [1, 2, 2, 3, 3, 3, 4]frequency = {}for num in numbers:    frequency[num] = frequency.get(num, 0) + 1maximum = max(frequency, key=frequency.get)print("Most frequent element:", maximum)print("Frequency:", frequency[maximum])
+
+
+Line-by-line explanation:
+- numbers: Stores the input elements.
+- frequency = {}: Creates an empty dictionary.
+- frequency.get(num, 0): Gets the existing count or returns zero.
+- + 1: Increments the count.
+- max(frequency, key=frequency.get): Returns the key with the highest frequency.
+- frequency[maximum]: Gets the number of occurrences.
+Output:
+Most frequent element: 3
+Frequency: 3
+
+How to explain in an interview:
+
+"I use a dictionary to count how many times each element appears. Then I use the max function with the dictionary's values as the comparison key to find the element with the highest frequency."
+
+Complexity: Time O(n), Space O(k), where k is the number of distinct elements.
+49. Check anagram without using sorted()
+Concept: Two strings are anagrams if they contain the same characters with the same frequencies.
+str1 = "listen"str2 = "silent"if len(str1) != len(str2):    print("Not Anagram")else:    frequency = {}    for char in str1:        frequency[char] = frequency.get(char, 0) + 1    for char in str2:        if char not in frequency:            print("Not Anagram")            break        frequency[char] -= 1        if frequency[char] < 0:            print("Not Anagram")            break    else:        print("Anagram")
+
+
+Line-by-line explanation:
+- str1, str2: Store the two strings.
+- len(str1) != len(str2): Checks whether their lengths differ.
+- frequency = {}: Creates a dictionary.
+- First loop: Counts the characters in the first string.
+- Second loop: Checks the characters in the second string.
+- char not in frequency: Checks whether a character is missing.
+- frequency[char] -= 1: Decreases the character count.
+- frequency[char] < 0: Checks whether the second string contains more occurrences than the first.
+- The else belongs to the for loop: It executes when the loop finishes without a break.
+Output:
+Anagram
+
+How to explain in an interview:
+
+"I first compare the lengths of both strings. Then I count every character in the first string using a dictionary. Next, I iterate through the second string and decrease the corresponding character counts. If any character is missing or its count becomes negative, they are not anagrams. Otherwise, they are anagrams."
+
+Complexity: Time O(n), Space O(k).
+50. Find all substrings of a string
+Concept: A substring is a continuous sequence of characters from a string.
+text = "abc"for i in range(len(text)):    for j in range(i + 1, len(text) + 1):        print(text[i:j])
+
+
+Line-by-line explanation:
+- text = "abc": Stores the original string.
+- Outer loop: Selects the starting index.
+- Inner loop: Selects the ending position.
+- text[i:j]: Extracts a substring.
+- print(): Displays each substring.
+Output:
+a
+ab
+abc
+b
+bc
+c
+
+How to explain in an interview:
+
+"I use two nested loops. The outer loop selects the starting index, and the inner loop selects the ending index. Using slicing, I extract and print every possible continuous substring."
+
+Complexity: Time O(n³) when accounting for the total characters printed, Space O(n) for the largest temporary substring.
+Section 3: Advanced and frequently useful coding questions
+51. Find all permutations of a string
+Concept: A permutation is a different arrangement of the characters of a string.
+from itertools import permutationstext = "abc"result = permutations(text)for item in result:    print("".join(item))
+
+
+Line-by-line explanation:
+- from itertools import permutations: Imports Python's permutations function.
+- text = "abc": Stores the input string.
+- permutations(text): Generates all possible character arrangements.
+- for item in result: Iterates through each arrangement.
+- "".join(item): Converts the tuple of characters into a string.
+- print(): Displays each permutation.
+Output:
+abc
+acb
+bac
+bca
+cab
+cba
+
+How to explain in an interview:
+
+"I use the permutations function from Python's itertools module. It generates all possible arrangements of the characters. Since each permutation is returned as a tuple, I use join to convert it into a string."
+
+Complexity: Time O(n × n!), Space O(n × n!) if all results are stored; the iterator itself does not store all permutations.
+
+Interviewer follow-up: Can you implement permutations without itertools? This is a good recursion and backtracking practice problem.
+52. Implement linear search
+Concept: Search for an element by checking each element one by one.
+numbers = [10, 20, 30, 40, 50]target = 30found = Falsefor i in range(len(numbers)):    if numbers[i] == target:        print("Element found at index:", i)        found = True        breakif not found:    print("Element not found")
+
+
+Line-by-line explanation:
+- numbers: Stores the list.
+- target: Stores the element to search.
+- found = False: Initially assumes the element doesn't exist.
+- for i in range(): Iterates through list indexes.
+- numbers[i] == target: Compares the current element with the target.
+- found = True: Marks the element as found.
+- break: Stops searching after finding the element.
+- if not found: Handles an unsuccessful search.
+Output:
+Element found at index: 2
+
+How to explain in an interview:
+
+"Linear search checks every element sequentially until the target is found. If the element matches, I print its index and stop the loop using break. If the loop finishes without finding it, I print that the element is not present."
+
+Complexity: Best case O(1), worst case O(n), Space O(1).
+53. Implement binary search
+Concept: Binary search repeatedly divides a sorted list into two halves.
+
+(Important condition: The list must be sorted.)
+numbers = [10, 20, 30, 40, 50, 60, 70]target = 50low = 0high = len(numbers) - 1found = Falsewhile low <= high:    mid = (low + high) // 2    if numbers[mid] == target:        print("Element found at index:", mid)        found = True        break    elif numbers[mid] < target:        low = mid + 1    else:        high = mid - 1if not found:    print("Element not found")
+
+
+Line-by-line explanation:
+- numbers: Contains a sorted list.
+- target: Stores the element to search.
+- low = 0: Starting index.
+- high = len(numbers) - 1: Ending index.
+- while low <= high: Continues while a search range exists.
+- mid = (low + high) // 2: Calculates the middle index.
+- numbers[mid] == target: Checks whether the middle element matches.
+- low = mid + 1: Searches the right half if the middle element is smaller.
+- high = mid - 1: Searches the left half if the middle element is larger.
+- break: Stops after finding the target.
+Output:
+Element found at index: 4
+
+How to explain in an interview:
+
+"Binary search works on sorted data. I maintain two pointers, low and high, and calculate the middle index. If the middle element matches the target, I return its index. If the target is greater, I search the right half. Otherwise, I search the left half. I repeat until the element is found or the search range becomes empty."
+
+Complexity: Time O(log n), Space O(1).
+54. Implement bubble sort
+Concept: Bubble sort repeatedly compares adjacent elements and swaps them if they are in the wrong order.
+numbers = [5, 2, 8, 1, 3]n = len(numbers)for i in range(n):    for j in range(0, n - i - 1):        if numbers[j] > numbers[j + 1]:            numbers[j], numbers[j + 1] = numbers[j + 1], numbers[j]print("Sorted list:", numbers)
+
+
+Line-by-line explanation:
+- numbers: Stores the unsorted list.
+- n = len(numbers): Calculates the list length.
+- Outer loop: Controls the number of sorting passes.
+- Inner loop: Compares adjacent elements.
+- numbers[j] > numbers[j + 1]: Checks whether two adjacent elements are in the wrong order.
+- Multiple assignment: Swaps the two elements.
+- n - i - 1: Avoids checking the elements already placed at the end.
+Output:
+Sorted list: [1, 2, 3, 5, 8]
+
+How to explain in an interview:
+
+"I use two nested loops. The inner loop compares adjacent elements and swaps them whenever the left element is greater than the right element. After each complete pass, the largest unsorted element moves to the end."
+
+Complexity: Time O(n²), Space O(1).
+55. Find maximum and minimum without built-in functions
+Concept: Find both the largest and smallest numbers in one traversal.
+numbers = [10, 25, 5, 40, 15]maximum = numbers[0]minimum = numbers[0]for num in numbers:    if num > maximum:        maximum = num    if num < minimum:        minimum = numprint("Maximum:", maximum)print("Minimum:", minimum)
+
+
+Line-by-line explanation:
+- numbers: Stores the input list.
+- maximum = numbers[0]: Initially assumes the first element is the maximum.
+- minimum = numbers[0]: Initially assumes the first element is the minimum.
+- for num in numbers: Iterates through every element.
+- if num > maximum: Updates the maximum.
+- if num < minimum: Updates the minimum.
+- print(): Displays both values.
+Output:
+Maximum: 40
+Minimum: 5
+
+How to explain in an interview:
+
+"I initialize both maximum and minimum with the first element. Then I traverse the list once. If I find a larger value, I update maximum. If I find a smaller value, I update minimum. This allows me to find both values in a single traversal."
+
+Complexity: Time O(n), Space O(1).
+56. Find intersection and union of two lists
+Concept:
+- Intersection: Elements common to both lists.
+- Union: All unique elements from both lists.
+list1 = [1, 2, 3, 4]list2 = [3, 4, 5, 6]intersection = list(set(list1) & set(list2))union = list(set(list1) | set(list2))print("Intersection:", intersection)print("Union:", union)
+
+
+Line-by-line explanation:
+- list1, list2: Store the two input lists.
+- set(list1): Converts the first list into a set.
+- &: Finds common elements.
+- |: Combines unique elements from both sets.
+- list(): Converts the set results back into lists.
+- print(): Displays the results.
+Possible output:
+Intersection: [3, 4]
+Union: [1, 2, 3, 4, 5, 6]
+
+How to explain in an interview:
+
+"I convert both lists into sets because sets automatically maintain unique elements. I use the intersection operator to find common elements and the union operator to combine all unique elements."
+
+Complexity: Average O(n + m) time and O(n + m) space.
+
+Important: Set output order is not guaranteed. If an interviewer expects the original order to be preserved, use a loop-based approach instead.
+57. Rotate a list by K positions
+Concept: Move the last K elements to the beginning of a list (right rotation).
+numbers = [1, 2, 3, 4, 5]k = 2k = k % len(numbers)rotated = numbers[-k:] + numbers[:-k]print("Rotated list:", rotated)
+
+
+Line-by-line explanation:
+- numbers: Stores the original list.
+- k = 2: Defines how many positions to rotate.
+- k % len(numbers): Handles rotations greater than the list length.
+- numbers[-k:]: Extracts the last K elements.
+- numbers[:-k]: Extracts the remaining elements.
+- +: Combines both portions.
+- print(): Displays the rotated list.
+Output:
+Rotated list: [4, 5, 1, 2, 3]
+
+How to explain in an interview:
+
+"I use slicing to separate the last K elements from the remaining elements. Then I concatenate the last K elements before the remaining elements. I also use modulo to handle cases where K is greater than the list length."
+
+Complexity: Time O(n), Space O(n).
+
+Important edge case: For an empty list, handle it separately before calculating modulo. For k = 0, the original list should remain unchanged.
+58. Find the longest word in a sentence
+Concept: Find the word containing the maximum number of characters.
+sentence = "Python is a powerful programming language"words = sentence.split()longest = ""for word in words:    if len(word) > len(longest):        longest = wordprint("Longest word:", longest)print("Length:", len(longest))
+
+
+Line-by-line explanation:
+- sentence: Stores the input sentence.
+- split(): Divides the sentence into individual words.
+- longest = "": Initializes an empty string.
+- for word in words: Iterates through each word.
+- len(word) > len(longest): Checks whether the current word is longer.
+- longest = word: Updates the longest word.
+- print(): Displays the word and its length.
+Output:
+Longest word: programming
+Length: 11
+
+How to explain in an interview:
+
+"First, I split the sentence into individual words. Then I iterate through each word and compare its length with the current longest word. If the current word is longer, I update the variable."
+
+Complexity: Time O(n) in terms of total input characters, Space O(n) for the split words.
+59. Find the longest substring without repeating characters
+Concept: Find the longest continuous substring in which no character appears more than once.
+
+Example: "abcabcbb" gives "abc" with length 3.
+text = "abcabcbb"seen = {}left = 0maximum_length = 0for right in range(len(text)):    char = text[right]    if char in seen and seen[char] >= left:        left = seen[char] + 1    seen[char] = right    current_length = right - left + 1    maximum_length = max(maximum_length, current_length)print("Longest substring length:", maximum_length)
+
+
+Line-by-line explanation:
+- text: Stores the input string.
+- seen = {}: Stores characters and their most recent indexes.
+- left = 0: Starting position of the current substring.
+- maximum_length = 0: Stores the longest length found.
+- for right in range(): Moves the right pointer through the string.
+- char = text[right]: Gets the current character.
+- if char in seen: Checks whether the character was previously seen.
+- seen[char] >= left: Checks whether the previous occurrence is inside the current substring.
+- left = seen[char] + 1: Moves the left pointer past the repeated character.
+- seen[char] = right: Updates the latest position of the character.
+- right - left + 1: Calculates the current substring length.
+- max(): Updates the maximum length.
+Output:
+Longest substring length: 3
+
+How to explain in an interview:
+
+"I use the sliding window technique with two pointers. The left pointer marks the beginning of the current substring, and the right pointer expands the window. I maintain a dictionary containing the most recent index of each character. When a repeated character appears inside the current window, I move the left pointer forward. I update the maximum length after each iteration."
+
+Complexity: Time O(n) average, Space O(k), where k is the number of distinct characters.
+60. Check balanced parentheses using stack
+Concept: Check whether opening and closing brackets are correctly matched.
+
+Examples:
+- ()[]{} → Balanced
+- ([{}]) → Balanced
+- (] → Not balanced
+text = "({[]})"stack = []pairs = {    ')': '(',    '}': '{',    ']': '['}balanced = Truefor char in text:    if char in "({[":        stack.append(char)    elif char in ")}]":        if not stack or stack[-1] != pairs[char]:            balanced = False            break        stack.pop()if stack:    balanced = Falseif balanced:    print("Balanced Parentheses")else:    print("Not Balanced")
+
+
+Line-by-line explanation:
+- text: Stores the bracket expression.
+- stack = []: Creates an empty stack.
+- pairs: Maps each closing bracket to its corresponding opening bracket.
+- balanced = True: Initially assumes the expression is balanced.
+- for char in text: Iterates through each character.
+- if char in "({[": Checks for an opening bracket.
+- stack.append(char): Pushes the opening bracket onto the stack.
+- elif char in ")}]": Checks for a closing bracket.
+- not stack: Checks whether there is no opening bracket available.
+- stack[-1] != pairs[char]: Checks whether the latest opening bracket matches.
+- balanced = False: Marks the expression as invalid.
+- break: Stops processing when a mismatch occurs.
+- stack.pop(): Removes the matching opening bracket.
+- if stack: Checks whether unmatched opening brackets remain.
+Output:
+Balanced Parentheses
+
+How to explain in an interview:
+
+"I use a stack because it follows the Last In, First Out principle. Whenever I encounter an opening bracket, I push it onto the stack. Whenever I encounter a closing bracket, I check whether the top element matches its corresponding opening bracket. If it doesn't match or the stack is empty, the expression is invalid. Finally, the stack must be empty for the expression to be balanced."
+
+Complexity: Time O(n), Space O(n).
+Final revision: Important Python concepts behind these 30 programs
+Champ, don't miss these concepts. Interviewers frequently ask follow-up questions based on the code you write.
+Python concept	Questions where it is useful
+for and while loops	31–34, 39, 41–50
+if, elif, else	Almost all questions
+Dictionary	45, 48, 49, 59
+List	31–34, 43–47, 54–58
+Set	56
+Slicing	57
+Functions and recursion	40, 51
+Two pointers	42, 59
+Searching algorithms	52, 53
+Sorting algorithms	54
+Stack (LIFO)	60
+Time and space complexity	All questions
+
+
+Important edge cases to practise
+Before attending an interview, test your programs with these inputs:
+Question	Edge case
+Smallest / second smallest	Empty list, duplicate values, negative numbers
+Sum / average	Empty list
+GCD / LCM	Zero and negative numbers
+Prime number	0, 1, 2
+Reverse string	Empty string
+Palindrome	Single character
+Remove duplicates	All elements identical
+Missing numbers	Multiple missing values
+Anagram	Different lengths, repeated characters
+Binary search	Empty list, target not found
+List rotation	Empty list, K = 0
+Longest substring	All characters repeated
+Balanced parentheses	Empty expression, unmatched brackets
+
+
+Your practice tracker
+30-question preparation tracker (/6 completed)
+
+Mark each section complete after you can independently write and explain its programs.
+One final piece of advice, Champ ❤️
+When an interviewer gives you a coding problem, follow this order:
+1. Understand the input and expected output.
+2. Explain your approach before writing code.
+3. Write the code.
+4. Dry-run the code with an example.
+5. Explain its time and space complexity.
+6. Discuss edge cases.
+My challenge for you: Don't look at the solution for question 45 (Find Pairs Whose Sum Equals Target). Try writing it independently using a dictionary. That's a great way to test whether you've understood Python dictionaries.
+
+Remember, Sudha: We are not preparing you to memorize 60 programs. We are preparing you to solve problems independently in a real Python Developer interview. ❤️🚀
