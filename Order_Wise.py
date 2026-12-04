@@ -234,6 +234,86 @@ Python's multiple assignment allows me to update both variables in one statement
 
 
 # ================================= Basic ========================
+# 1. Find Factorial of a Number ⭐⭐⭐
+n = 5
+factorial = 1
+for i in range(1, n + 1):
+    factorial = factorial * i
+print(factorial)
+'''
+I initialize factorial to 1 because multiplication should start from 1. Then the for loop runs from 1 to n. In every iteration, I multiply the current factorial value by i. For 5, 
+the calculation becomes 1 × 2 × 3 × 4 × 5, which gives 120.”
+'''
+
+# 2. Reverse a Number ⭐⭐⭐
+n = 1234
+reverse = 0
+while n > 0:
+    digit = n % 10
+    reverse = reverse * 10 + digit
+    n = n // 10
+print(reverse)
+'''
+I extract the last digit using % 10. Then I shift the existing reverse number one position to the left by multiplying it by 10 and add the extracted digit. Finally, I remove the last digit from the original number using // 10.”
+'''
+
+# 3. Sum of Digits ⭐⭐⭐
+n = 12345
+total = 0
+while n > 0:
+    digit = n % 10
+    total += digit
+    n = n // 10
+print(total)
+'''
+I initialize total to zero. The modulus operator extracts the last digit. I add that digit to total. Then integer division by 10 removes the last digit. I repeat this until the number becomes zero.”
+'''
+
+# 4. Count Vowels in a String ⭐⭐⭐
+text = "python programming"
+vowels = "aeiou"
+count = 0
+for char in text:
+    if char in vowels:
+        count += 1
+print(count)
+'''
+I create a string containing all vowels and initialize the counter to zero. Then I iterate through every character. 
+If the character exists in the vowels string, I increment the counter. Finally, I print the total number of vowels.”
+'''
+
+# 5. Separate Positive and Negative Numbers ⭐⭐⭐
+numbers = [-2, 5, -7, 8, 0, -1]
+positive = []
+negative = []
+for num in numbers:
+    if num >= 0:
+        positive.append(num)
+    else:
+        negative.append(num)
+print(positive)
+print(negative)
+
+# 6. Find Even and Odd Numbers ⭐⭐⭐
+numbers = [1, 2, 3, 4, 5, 6]
+for num in numbers:
+    if num % 2 == 0:
+        print(num, "Even")
+    else:
+        print(num, "Odd")
+'''
+I iterate through every number in the list. I use the modulus operator to check the remainder when dividing by 2. If the remainder is zero, the number is even; otherwise, it is odd.”
+'''
+
+# 7. Find Length of String Without len() ⭐⭐⭐
+text = "python"
+count = 0
+for char in text:
+    count += 1
+print(count)
+
+
+
 
 
 
