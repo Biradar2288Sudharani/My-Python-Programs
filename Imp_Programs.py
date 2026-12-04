@@ -673,3 +673,41 @@ for char in text:
     count += 1
 print(count)
 
+# 27. Find Even and Odd Numbers
+numbers = [1, 2, 3, 4, 5, 6]
+even = []
+odd = []
+for num in numbers:
+    if num % 2 == 0:
+        even.append(num)
+    else:
+        odd.append(num)
+print("Even:", even)
+print("Odd:", odd)
+
+# 28. Separate Positive and Negative Numbers
+numbers = [-2, 5, -7, 8, 0, -1]
+positive = []
+negative = []
+for num in numbers:
+    if num >= 0:
+        positive.append(num)
+    else:
+        negative.append(num)
+print(positive)
+print(negative)
+
+
+# 29. Find Common Characters
+str1 = "python"
+str2 = "programming"
+common = set(str1) & set(str2)
+print(common)
+
+# 30. Find Length of String Without len()
+text = "python"
+count = 0
+for char in text:
+    count += 1
+print(count)
+
