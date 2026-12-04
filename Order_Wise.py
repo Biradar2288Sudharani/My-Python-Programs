@@ -23,12 +23,32 @@ I use a dictionary because dictionaries store data as key-value pairs. Each char
 If the character already exists, I increase its count; otherwise, I initialize it to 1.”
 '''
 
-# 25. Flatten a Nested List - Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
+# 3. Flatten a Nested List - Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
 numbers = [[1, 2], [3, 4], [5]]
 result = []
 for sublist in numbers:
     for num in sublist:
         result.append(num)
 print(result)
+
+# 4. Sort a List Without sort() ⭐⭐⭐⭐
+numbers = [5, 2, 8, 1, 3]
+for i in range(len(numbers)):
+    for j in range(i + 1, len(numbers)):
+        if numbers[i] > numbers[j]:
+            numbers[i], numbers[j] = numbers[j], numbers[i]
+print(numbers)
+
+'''
+I compare each element with the elements after it. If the current element is greater than a later element, I swap them. By repeatedly doing this, smaller values move toward the beginning of the list.”
+'''
+
+# 5. Find Maximum Occurring Character
+text = "programming"
+frequency = {}
+for char in text:
+    frequency[char] = frequency.get(char, 0) + 1
+maximum = max(frequency, key=frequency.get)
+print(maximum)
 
 
