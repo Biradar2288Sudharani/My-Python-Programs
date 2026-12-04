@@ -9,7 +9,7 @@ print(unique_numbers[-2])
 The last element is the largest and the second-last element is the second largest.”
 '''
 
-# 9. Count Frequency of Characters ⭐⭐⭐⭐⭐
+# 2. Count Frequency of Characters ⭐⭐⭐⭐⭐
 text = "banana"
 frequency = {}
 for char in text:
@@ -22,5 +22,13 @@ print(frequency)
 I use a dictionary because dictionaries store data as key-value pairs. Each character becomes a key and its occurrence count becomes the value. 
 If the character already exists, I increase its count; otherwise, I initialize it to 1.”
 '''
+
+# 25. Flatten a Nested List - Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
+numbers = [[1, 2], [3, 4], [5]]
+result = []
+for sublist in numbers:
+    for num in sublist:
+        result.append(num)
+print(result)
 
 
