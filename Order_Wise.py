@@ -1,4 +1,5 @@
-# 7. Find Second Largest Number ⭐⭐⭐
+# ================================ Very Very Important ==============================
+# 1. Find Second Largest Number ⭐⭐⭐
 numbers = [10, 25, 7, 45, 18]
 unique_numbers = list(set(numbers))
 unique_numbers.sort()
@@ -6,3 +7,20 @@ print(unique_numbers[-2])
 '''
 “First, I convert the list into a set to remove duplicate values. Then I convert it back into a list and sort it in ascending order. 
 The last element is the largest and the second-last element is the second largest.”
+'''
+
+# 9. Count Frequency of Characters ⭐⭐⭐⭐⭐
+text = "banana"
+frequency = {}
+for char in text:
+    if char in frequency:
+        frequency[char] += 1
+    else:
+        frequency[char] = 1
+print(frequency)
+'''
+I use a dictionary because dictionaries store data as key-value pairs. Each character becomes a key and its occurrence count becomes the value. 
+If the character already exists, I increase its count; otherwise, I initialize it to 1.”
+'''
+
+
