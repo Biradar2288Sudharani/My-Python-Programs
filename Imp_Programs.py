@@ -330,3 +330,10 @@ count = 0
 for char in text:
     count += 1
 print(count)
+
+# 30. Find Length of String Without len()
+text = "python"
+count = 0
+for char in text:
+    count += 1
+print(count)
