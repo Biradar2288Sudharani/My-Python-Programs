@@ -10,10 +10,6 @@ for num in numbers:
     elif num > second_largest and num != largest:
         second_largest = num
 print(second_largest)
-'''
-“First, I convert the list into a set to remove duplicate values. Then I convert it back into a list and sort it in ascending order. 
-The last element is the largest and the second-last element is the second largest.”
-'''
 
 # 2. Count Frequency of Characters ⭐⭐⭐⭐⭐
 text = "banana"
@@ -25,8 +21,8 @@ for char in text:
         frequency[char] = 1
 print(frequency)
 '''
-I use a dictionary because dictionaries store data as key-value pairs. Each character becomes a key and its occurrence count becomes the value. 
-If the character already exists, I increase its count; otherwise, I initialize it to 1.”
+I use a dictionary because dictionaries store data as key-value pairs. Each character becomes a key and 
+its occurrence count becomes the value. If the character already exists, I increase its count; otherwise, I initialize it to 1.”
 '''
 
 # 3. Flatten a Nested List ⭐⭐⭐⭐⭐- Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
