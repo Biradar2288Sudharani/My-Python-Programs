@@ -70,3 +70,11 @@
 # for small_list in nested_list:
 #     flat_list.extend(small_list)
 # print(flat_list)
+
+# 4. Sort a List Without sort() ⭐⭐⭐⭐⭐
+numbers = [5, 2, 6, 8, 1, 3, 7, 4]
+for i in range(len(numbers)):
+    for j in range(i + 1, len(numbers)):
+        if numbers[i] > numbers[j]:
+            numbers[i], numbers[j] = numbers[j], numbers[i]
+print(numbers)
