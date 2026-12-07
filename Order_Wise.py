@@ -33,6 +33,8 @@ for sublist in numbers:
         result.append(num)
 print(result)
 
+
+
 # 4. Sort a List Without sort() ⭐⭐⭐⭐⭐
 numbers = [5, 2, 8, 1, 3]
 for i in range(len(numbers)):

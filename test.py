@@ -39,18 +39,34 @@
 # print(max(new_list))
 
 
-# 2. Count Frequency of Characters ⭐⭐⭐⭐⭐
-word = input("ENter the word : ")
-frequency = {}
-for char in word :
-     if char in frequency:
-          frequency[char] += 1
-     else:
-          frequency[char] = 1
-print(frequency)
+# # 2. Count Frequency of Characters ⭐⭐⭐⭐⭐
+# word = input("ENter the word : ")
+# frequency = {}
+# for char in word :
+#      if char in frequency:
+#           frequency[char] += 1
+#      else:
+#           frequency[char] = 1
+# print(frequency)
 
-word=input("Enter the word: ")
-fre = {}
-for char in word:
-     fre[char] = word.count(char)
-print(fre)
+# word=input("Enter the word: ")
+# fre = {}
+# for char in word:
+#      fre[char] = word.count(char)
+# print(fre)
+
+
+# # 3. Flatten a Nested List ⭐⭐⭐⭐⭐- Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
+# numbers = [[1, 2], [3, 4], [4,5]]
+# result = []
+# for sublist in numbers:
+#     for num in sublist:
+#         result.append(num)
+# print(result)
+
+
+# nested_list = [[1, 2], [3, 4], [5]]
+# flat_list = []
+# for small_list in nested_list:
+#     flat_list.extend(small_list)
+# print(flat_list)
