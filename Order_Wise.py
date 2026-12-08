@@ -36,12 +36,22 @@ print(result)
 
 
 # 4. Sort a List Without sort() ⭐⭐⭐⭐⭐
-numbers = [5, 2, 8, 1, 3]
+# Standard selection sort
+numbers = [5, 2, 4, 1, 3]   
 for i in range(len(numbers)):
     for j in range(i + 1, len(numbers)):
         if numbers[i] > numbers[j]:
             numbers[i], numbers[j] = numbers[j], numbers[i]
 print(numbers)
+
+# Bubble sort
+num = [5, 2, 4, 1, 3]
+n = len(num)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if num[j] > num[j + 1]:
+            num[j], num[j + 1] = num[j + 1], num[j]
+print(num)  # [1, 2, 3, 4, 5]
 
 '''
 I compare each element with the elements after it. If the current element is greater than a later element, I swap them. By repeatedly doing this, smaller values move toward the beginning of the list.”
