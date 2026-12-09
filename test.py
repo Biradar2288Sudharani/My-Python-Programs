@@ -12,23 +12,20 @@ for num in list:
 print(second_large)
 
 # method 2 using function
-list = []
+list = [823, 475, 234, 542, 337]
+def second_large(list):
+    large = float('-inf')
+    sec_large = float('-inf')
+    for num in list:
+        if num > large:
+            sec_large = large
+            large = num
+        elif num > sec_large and num != large:
+            sec_large = num
+    return sec_large
+print(second_large(list))
 
 
-# print(float('-inf') < -1000000000)  
-
-# list = [125, 254, 123, 564, 1254]
-
-# larg = float("-inf")
-# second_large = float("-inf")
-# for element in list:
-#      if element > larg:
-#           second_large = larg
-#           larg = element
-
-#      elif element > second_large and element != larg :
-#           second_large = element
-# print(second_large)
 
 # # Find 2nd largest number use without sorting method
 # def second_largest(list):
