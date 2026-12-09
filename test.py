@@ -66,6 +66,13 @@ for small_lst in nested_lst:
     flatten_lst += small_lst
 print(flatten_lst)
 
+# method 2 - using append() function
+nested_lst = [[123, 234], [345, 456], [567, 678]]
+flatten_lst = [] # creating empty list for storing flatten list elements
+for small_lst in nested_lst:
+    for num in small_lst:
+        flatten_lst.append(num)
+print(flatten_lst)
 
 # numbers = [[1, 2], [3, 4], [4,5]]
 # result = []
