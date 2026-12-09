@@ -25,26 +25,13 @@ def second_large(list):
     return sec_large
 print(second_large(list))
 
+# method 3 using sort() function
+list = [823, 775, 234, 542, 337]
+result = list.sort()
+second_large = list[-2]
+print(second_large)
 
-
-# # Find 2nd largest number use without sorting method
-# def second_largest(list):
-#      larg = float("-inf")
-#      second_large = float("-inf")
-#      for element in list:
-#           if element > larg:
-#                second_large = larg
-#                larg = element
-
-#           elif element > second_large and element != larg :
-#                second_large = element
-#      return second_large
-
-# print(second_largest(list))
-
-# # using sort() Function
-# list.sort()
-# print(list[-2])
+# method 4 using max() fucntion
 
 # # Using max() Function
 # largest = max(list)
