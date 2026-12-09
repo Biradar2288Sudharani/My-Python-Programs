@@ -40,7 +40,7 @@ new_lst = {num for num in lst if num != largest}
 second_large = max(new_lst)
 print(second_large)
 
-# 2. Count Frequency of Characters in given word⭐⭐⭐⭐⭐
+# 2. Count Frequency of Characters in given word
 # method 1
 word = "SUDHARANISACHINSHANKARSAGAR"
 frequency = {} # creting empty dictionary for storing char and there count
@@ -58,7 +58,15 @@ for char in word:
     frequency[char] = word.count(char)
 print(frequency)
 
-# # 3. Flatten a Nested List ⭐⭐⭐⭐⭐- Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
+# 3. Flatten a Nested List - Input: nested_lst = [[123, 234], [345, 456], [567, 678]]
+# method 1
+nested_lst = [[123, 234], [345, 456], [567, 678]]
+flatten_lst = []
+for small_lst in nested_lst:
+    flatten_lst += small_lst
+print(flatten_lst)
+
+
 # numbers = [[1, 2], [3, 4], [4,5]]
 # result = []
 # for sublist in numbers:
