@@ -81,13 +81,14 @@ for small_lst in nested_lst:
     flatten_lst.extend(small_lst)
 print(flatten_lst)
 
-# # 4. Sort a List Without sort() ⭐⭐⭐⭐⭐
-# numbers = [5, 2, 6, 8, 1, 3, 7, 4]
-# for i in range(len(numbers)):
-#     for j in range(i + 1, len(numbers)):
-#         if numbers[i] > numbers[j]:
-#             numbers[i], numbers[j] = numbers[j], numbers[i]
-# print(numbers)
+# # 4. Sort a List Without sort() function
+# method 1 - standard selection sort
+lst = [5, 2, 8, 3, 4]
+for i in range(len(lst)):
+    for j in range(i+1, len(lst)):
+        if lst[i] > lst[j] :
+            lst[i], lst[j] = lst[j], lst[i]
+print(lst)
 
 # 1. Line-by-Line Code Breakdown
 
