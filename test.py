@@ -40,22 +40,15 @@ new_lst = {num for num in lst if num != largest}
 second_large = max(new_lst)
 print(second_large)
 
-# # Using max() Function
-# largest = max(list)
-# new_list = {element for element in list if element != largest}
-# print(new_list)
-# print(max(new_list))
-
-
-# # 2. Count Frequency of Characters ⭐⭐⭐⭐⭐
-# word = input("ENter the word : ")
-# frequency = {}
-# for char in word :
-#      if char in frequency:
-#           frequency[char] += 1
-#      else:
-#           frequency[char] = 1
-# print(frequency)
+# 2. Count Frequency of Characters in given word⭐⭐⭐⭐⭐
+word = "SUDHARANISACHINSHANKARSAGAR"
+frequency = {} # creting empty dictionary for storing char and there count
+for char in word:
+    if char in frequency:
+        frequency[char] += 1
+    else:
+        frequency[char] = 1
+print(frequency)
 
 # word=input("Enter the word: ")
 # fre = {}
