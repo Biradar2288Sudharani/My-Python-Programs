@@ -41,6 +41,7 @@ second_large = max(new_lst)
 print(second_large)
 
 # 2. Count Frequency of Characters in given word⭐⭐⭐⭐⭐
+# method 1
 word = "SUDHARANISACHINSHANKARSAGAR"
 frequency = {} # creting empty dictionary for storing char and there count
 for char in word:
@@ -50,12 +51,12 @@ for char in word:
         frequency[char] = 1
 print(frequency)
 
-# word=input("Enter the word: ")
-# fre = {}
-# for char in word:
-#      fre[char] = word.count(char)
-# print(fre)
-
+# method 2 - using count() function
+word = "DABBIPUTTI"
+frequency = {}
+for char in word:
+    frequency[char] = word.count(char)
+print(frequency)
 
 # # 3. Flatten a Nested List ⭐⭐⭐⭐⭐- Input: numbers = [[1, 2], [3, 4], [5]] and Output: [1, 2, 3, 4, 5]
 # numbers = [[1, 2], [3, 4], [4,5]]
