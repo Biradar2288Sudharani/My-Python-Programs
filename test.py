@@ -74,19 +74,12 @@ for small_lst in nested_lst:
         flatten_lst.append(num)
 print(flatten_lst)
 
-# numbers = [[1, 2], [3, 4], [4,5]]
-# result = []
-# for sublist in numbers:
-#     for num in sublist:
-#         result.append(num)
-# print(result)
-
-
-# nested_list = [[1, 2], [3, 4], [5]]
-# flat_list = []
-# for small_list in nested_list:
-#     flat_list.extend(small_list)
-# print(flat_list)
+# method 3 - using extend() function
+nested_lst = [[123, 234], [345, 456], [567, 678]]
+flatten_lst  = []
+for small_lst in nested_lst:
+    flatten_lst.extend(small_lst)
+print(flatten_lst)
 
 # # 4. Sort a List Without sort() ⭐⭐⭐⭐⭐
 # numbers = [5, 2, 6, 8, 1, 3, 7, 4]
