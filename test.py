@@ -31,7 +31,14 @@ result = list.sort()
 second_large = list[-2]
 print(second_large)
 
-# method 4 using max() fucntion
+# method 4 using max() fucntion and list comprehantion
+lst = [223, 175, 234, 542, 337]
+largest = max(lst)
+# print(largest)
+new_lst = {num for num in lst if num != largest}
+# print(new_lst)
+second_large = max(new_lst)
+print(second_large)
 
 # # Using max() Function
 # largest = max(list)
