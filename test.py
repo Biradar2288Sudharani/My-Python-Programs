@@ -144,4 +144,13 @@ for i in range(n):
             num[j], num[j + 1] = num[j + 1], num[j]
 print(num)  # [1, 2, 3, 4, 5]
 
+# Bubble sort
+num = [5, 2, 4, 1, 3]
+n = len(num)
+for i in range(n):
+    for j in range(0, n - i - 1):
+        if num[j] > num[j + 1]:
+            num[j], num[j + 1] = num[j + 1], num[j]
+print(num)  # [1, 2, 3, 4, 5]
+
 
