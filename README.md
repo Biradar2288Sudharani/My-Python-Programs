@@ -69,4 +69,6 @@ This folder contains individual topics of Python, each explained with real `.py`
 **Sudharani Biradar**  
 _Python Enthusiast | Learner | Explorer_
 
+## GitHub Learning Journey
+Practising branches, pull requests and collaboration.
 
