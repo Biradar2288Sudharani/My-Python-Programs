@@ -1,9 +1,9 @@
 # Square pattern
-# n = 5
-# for i in range(n):
-#      for j in range(n):
-#           print("*", end = " ")
-#      print()
+n = 5
+for i in range(n):
+     for j in range(n):
+          print("*", end = " ")
+     print()
 
 # Increasing triangle pattern
 # n = 5
