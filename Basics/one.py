@@ -13,6 +13,8 @@ sudha-phone is shankar-phone -> True [common object and same memory address] / O
 we check memory address using id(object_name) function.
 '''
 
+
+
 # What is differency between shallow copy and deep copy 
 import copy
 original = [[1, 2], [3, 4]]
@@ -29,6 +31,8 @@ deep = copy.deepcopy(original)
 deep[0][0] = 99
 print("Original:", original)  # Output: [[1, 2], [3, 4]] -> SAFE!
 print("Deep:", deep)          # Output: [[99, 2], [3, 4]]
+
+
 
 # What is difference between @static method and @class method
 class Car:
