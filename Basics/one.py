@@ -91,3 +91,56 @@ Car.change_wheels(6)
 print(Car.wheels)  # Output: 6
 # Using @staticmethod (just a helper tool)
 print(Car.km_to_miles(100))  # Output: 62.1
+
+# What is difference between @static method and @class method
+class Car:
+    wheels = 4  # Class variable (shared by all cars)
+    def __init__(self, brand):
+        self.brand = brand
+    # 1. CLASS METHOD: Receives 'cls' (the Car class itself)
+    @classmethod
+    def change_wheels(cls, new_count):
+        cls.wheels = new_count  # Modifies the class variable for ALL cars
+    # 2. STATIC METHOD: Receives neither 'self' nor 'cls'
+    @staticmethod
+    def km_to_miles(km):
+        return km * 0.621  # Just a utility calculation
+# Using @classmethod (changes the whole class)
+Car.change_wheels(6)
+print(Car.wheels)  # Output: 6
+# Using @staticmethod (just a helper tool)
+print(Car.km_to_miles(100))  # Output: 62.1# What is difference between @static method and @class method
+class Car:
+    wheels = 4  # Class variable (shared by all cars)
+    def __init__(self, brand):
+        self.brand = brand
+    # 1. CLASS METHOD: Receives 'cls' (the Car class itself)
+    @classmethod
+    def change_wheels(cls, new_count):
+        cls.wheels = new_count  # Modifies the class variable for ALL cars
+    # 2. STATIC METHOD: Receives neither 'self' nor 'cls'
+    @staticmethod
+    def km_to_miles(km):
+        return km * 0.621  # Just a utility calculation
+# Using @classmethod (changes the whole class)
+Car.change_wheels(6)
+print(Car.wheels)  # Output: 6
+# Using @staticmethod (just a helper tool)
+print(Car.km_to_miles(100))  # Output: 62.1# What is difference between @static method and @class method
+class Car:
+    wheels = 4  # Class variable (shared by all cars)
+    def __init__(self, brand):
+        self.brand = brand
+    # 1. CLASS METHOD: Receives 'cls' (the Car class itself)
+    @classmethod
+    def change_wheels(cls, new_count):
+        cls.wheels = new_count  # Modifies the class variable for ALL cars
+    # 2. STATIC METHOD: Receives neither 'self' nor 'cls'
+    @staticmethod
+    def km_to_miles(km):
+        return km * 0.621  # Just a utility calculation
+# Using @classmethod (changes the whole class)
+Car.change_wheels(6)
+print(Car.wheels)  # Output: 6
+# Using @staticmethod (just a helper tool)
+print(Car.km_to_miles(100))  # Output: 62.1
