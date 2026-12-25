@@ -44,6 +44,8 @@ b=20
 c=a+b
 sub=a-b
 mul=a*b
+div=a/b
+print(div)
 print(c)
 print(sub)
 print(mul)
