@@ -46,6 +46,8 @@ sub=a-b
 mul=a*b
 div=a/b
 rem=a%b
+exp=a^b
+print(exp)
 print(rem)
 print(div)
 print(c)
