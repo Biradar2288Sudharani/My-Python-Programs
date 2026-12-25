@@ -43,7 +43,10 @@ a=10
 b=20
 c=a+b
 sub=a-b
+mul=a*b
 print(c)
+print(sub)
+print(mul)
 print(sub)
 
 
