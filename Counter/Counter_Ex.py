@@ -42,8 +42,9 @@ c=c1.subtract(c2)
 a=10
 b=20
 c=a+b
+sub=a-b
 print(c)
-print(c)
+print(sub)
 
 
 
