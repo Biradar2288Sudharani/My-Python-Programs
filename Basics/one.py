@@ -53,3 +53,12 @@ print(Car.wheels)  # Output: 6
 # Using @staticmethod (just a helper tool)
 print(Car.km_to_miles(100))  # Output: 62.1
 
+
+# BasicFunctionEx1.py
+def dispvalues(a):
+    print(a)
+# main program
+a1=[10,"anna",3.14,True,3+2j]
+dispvalues(a1)
+
+
