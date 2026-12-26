@@ -53,3 +53,9 @@ print(Car.wheels)  # Output: 6
 # Using @staticmethod (just a helper tool)
 print(Car.km_to_miles(100))  # Output: 62.1
 
+n=5 
+for  in range(n):
+    for j in range(n):
+        print("*"*n)
+    print()
+
