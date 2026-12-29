@@ -1,4 +1,11 @@
 # finding only min value
+
+
+a=[1,2,3,4,5]
+b=min(a)
+print(b)
+
+
 # OnlyMinEx.py
 def findmin(lst):
     minv=lst[0]
