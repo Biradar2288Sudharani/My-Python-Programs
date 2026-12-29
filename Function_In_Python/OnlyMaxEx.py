@@ -1,4 +1,14 @@
 # finding only max value
+
+
+
+a= [1,2,3,4,5]
+b=max(a)
+print(b)
+
+
+
+
 # OnlyMaxEx.py
 def findmax(lst):
     maxv=lst[0]
