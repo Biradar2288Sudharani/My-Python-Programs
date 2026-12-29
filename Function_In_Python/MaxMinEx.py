@@ -1,4 +1,14 @@
 # WAPP which will accept list of values and find max and min elements by using functions (don't use max min functions).
+
+a=[1,2,3,4,5]
+b=max(a)
+c=min(a)
+print(b)
+print(c)
+
+
+
+
 # MaxMinEx.py
 def readvalues():
      lst=()
