@@ -11,14 +11,4 @@ def multable(n):
         print("*"*50)
         for i in range(1,11):
             print("\t\t {}X{}={}".format(n,i,n*i))    
-        print("*"*50)   
-
-
-
-
-
-
-
-
-
-
+        print("*"*50)  
